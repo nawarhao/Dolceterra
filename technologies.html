@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technologies | Dolceterra</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+</head>
+<body>
+
+<div id="intro-overlay">
+    <canvas id="titanium-canvas"></canvas>
+    
+    <div id="ui-layer">
+        <div class="hud-corner top-left">
+            <div class="hud-row">SYS.ID: <span class="blink">TR-909</span></div>
+            <div class="hud-row">LATENCY: 0.04ms</div>
+        </div>
+
+        <div class="hud-corner top-right">
+            <div class="hud-row">ENCRYPTION: <span style="color:#00f0ff">ACTIVE</span></div>
+            <div class="hud-bar"></div>
+        </div>
+
+        <div class="center-stage">
+            <h1 class="mega-title">DOLCETERRA</h1>
+            <div class="subtitle-container">
+                <div class="line"></div>
+                <p class="subtitle">ADVANCED SYSTEMS DIVISION</p>
+                <div class="line"></div>
+            </div>
+            <button id="initialize-btn">
+                <span class="btn-text">INITIALIZE CORE</span>
+                <span class="btn-glare"></span>
+            </button>
+        </div>
+
+        <div class="hud-corner bottom-left">
+            <div class="hud-grid"></div>
+            <div class="hud-row">COORDS: <span id="x-coord">000</span>, <span id="y-coord">000</span></div>
+        </div>
+
+        <div class="hud-corner bottom-right">
+            <div class="hud-row">RENDER_ENGINE: <span style="color:#00f0ff">WEBGL_2.0</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="main-website-content" style="display:none;">
+    </div>
+
+<script src="intro.js"></script>
+
+
+
+
+
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="technologies.html">Technologies</a></li>
+            <li><a id="special-id" href="missing-techno.html">Missing Technologies</a></li>
+            <li><a href="systems.html">Biological Systems</a></li>
+
+            <li class="dropdown">
+                <a href="#" class="dropbtn">More ▾</a>
+                <div class="dropdown-content">
+                    <a href="electricity.html">Electricity</a>
+                    <a href="newfound-element.html">Newfound Element</a>
+                    <a href="newfound-compound.html">Newfound Compound</a>
+                    <a href="crisis-endangerment.html">Crisis Endangerment</a>
+                    <a href="crucial-careers.html">Crucial Careers</a>
+                    <a href="sources.html">Sources</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="technology-section">
+        <div class="paragraph-technology">
+        <header class="technology-header">Technologies</header>
+
+        <p>
+            Terraforming a planet like Dolceterra requires a combination of advanced technologies
+            to modify its atmosphere, temperature, surface topography, and ecology. Majority of Dolceterra's 
+            composition is detrimental to human life, so extensive technological intervention is necessary.</p>
+
+        <p>
+
+            With the help of experienced aero-space engineers and scientists, we already have existing technologies to boost our
+            terraforming efforts to make Dolceterra habitable for humans.
+        </p>
+
+        <h1 class="first-header">
+            So... what technologies are we using?
+        </h1>
+
+        </div>
+
+        <div class="examples-technology">
+
+            <h2>
+                Life Support (ECLSS)
+            </h2>
+
+            <p>
+                
+                NASA's Environmental Control and Life Support System (ECLSS) is the crucial system on the International Space Station
+                (ISS) that creates a breathable, habitable environment by managing air, water, and waste, recycling nearly everything to
+                minimize resupply, removing CO2, generating oxygen, and controlling temperature/humidity for astronauts in space. It's a
+                complex closed-loop system, essential for long-duration spaceflight, recycling water from sweat, breath, and urine, and
+                scrubbing the air clean for crew health and safety.
+
+
+            </p>
+
+            <h3>How the ECLSS Works. Key Functions</h3>
+
+            <p>
+                <ul>
+                    <li>Air Revitalization:
+                        CO2 Removal: Removes exhaled carbon dioxide from the air, preventing buildup.
+                        Oxygen Generation: Splits water into oxygen (for breathing) and hydrogen, replenishing oxygen supply.
+                        Trace Contaminant Control: Filters out volatile organic compounds and other impurities from electronics and
+                        off-gassing.
+                        Atmosphere Control: Regulates temperature, humidity, pressure, and ventilation to keep conditions Earth-like.
+                    </li>
+                    <li>Water Recovery & Management (Water Recycling):
+                        Collection: Gathers water from urine, sweat, and cabin humidity.
+                        Purification: Uses filtration and catalytic reactors to treat wastewater, removing contaminants and breaking
+                        down
+                        impurities, producing potable (drinkable) water.
+                        Brine Processing: Even the leftover brine from urine is processed to extract more water, maximizing resource
+                        recovery.</li>
+                    <li>Waste Management:
+                        Specialized airflow systems in toilets capture solid and liquid waste separately, storing them for proper
+                        disposal
+                        or
+                        processing.</li>
+                    <li>Why It's Critical for Space Missions:
+                        Sustainability: Reduces the need for resupply missions from Earth, making long-duration stays (like to Mars)
+                        feasible.
+                        Habitability: Ensures crew health, comfort, and productivity in an otherwise hostile environment.
+                        Closed-Loop System: Mimics Earth's natural cycles, recycling essential resources to create a self-sustaining
+                        habitat.</li>
+                </ul>
+                
+            
+    
+            </p>
+
+            <p>
+                Examples of ECLSS Technologies provided by NASA:
+            </p>
+
+        </div>
+
+        <div class="ECLSS-images">
+            <img src="images/eclss.webp" alt="ECLSS System Diagram">
+
+        </div>
+
+        <div class="communication-technology">
+            <h2>
+                Communication : DSN
+            </h2>
+
+            <p>
+                Technology: NASA's Deep Space Network (DSN) and Radio Frequency (RF) Communications.
+                
+                NASA's Deep Space Network (DSN) is the world's largest and most sensitive scientific telecommunications system, managed
+                by the Jet Propulsion Laboratory (JPL) for NASA. It provides the essential, two-way radio link that guides and controls
+                uncrewed interplanetary space probes and brings back the images and scientific information they collect.
+
+            </p>
+
+            <h3>How the DSN Works. Key Functions</h3>
+
+            <ul>
+                <li>Commanding Spacecraft: Mission control sends instructions and software updates to robotic explorers via radio
+                    signals, telling them what to do, such as changing course or taking pictures.</li>
+                <li>Acquiring Telemetry Data: The network receives health and safety status information from the spacecraft's
+                    engineering systems, allowing engineers to monitor performance and troubleshoot issues remotely.</li>
+                <li>Gathering Science Data: The DSN collects never-before-seen images, scientific measurements, and other
+                    information
+                    gathered by the spacecraft's instruments and transmits it back to Earth for analysis.</li>
+                <li>Tracking and Navigation: By measuring the time delay and Doppler shift of radio signals, the DSN precisely
+                    determines a spacecraft's position, velocity, and trajectory, which is vital for accurate navigation.</li>
+                <li>Radio Science & Astronomy: The DSN's antennas are also used as scientific instruments to perform radar imaging
+                    of
+                    asteroids, probe planetary atmospheres, and conduct radio astronomy observations to learn more about the solar
+                    system and universe. </li>
+            </ul>
+
+            <div class="dsn-image">
+                <img src="images/dsn.jpg" alt="NASA Deep Space Network Antenna">
+                <sub>Here is an image of the DSN used in mars.</sub>
+            </div>
+
+            <h2>How is this method of communication useful for terraforming Dolceterra?</h2>
+            
+                <ul>
+                    <li>Enabling Precursor Missions: The DSN is essential for supporting the robotic missions (like Mars orbiters and
+                        rovers)
+                        that explore planets and gather the initial data required to understand if terraforming is even possible or
+                        feasible.</li>
+                    <li>Monitoring and Communication: If terraforming efforts began with robotic systems (e.g., automated factories or
+                        climate-altering satellites), the DSN would be the communication backbone for sending commands to these systems,
+                        receiving status updates, and monitoring environmental changes over decades or centuries.</li>
+                    <li>Scientific Research: The DSN's role in radio science helps scientists better understand Dolceterra's
+                        atmosphere. Thus, witht his information we can further develop technologies to make the planet habitable. </li>
+                    <li>Future Network Foundation: The DSN is currently working on an "interplanetary internet" concept to enable
+                        robust,
+                        high-speed communications across the solar system. Such a network would be essential to support the massive data
+                        transfer needs of a large-scale, sustained terraforming project of Dolceterra, where involving multiple assets and potentially human
+                        inhabitants is crucial.</li>
+                </ul>
+        </div>
+
+        <div class="living-method">
+            <h3>But wait... How do we actually live on the planet?</h3>
+            <p>We have all the needed technologies to implement it. However, we must also consider that humans will <b> actually
+                    live on this planet.</b> So, we need to figure out a safe way to build a habitable home where all colonists
+                will live, alongside the technologies.</p>
+
+            <p>
+                Since Dolceterra has a rocky surface, low gravity, and a cold -20 C temperature, a single giant glass dome like you see in
+                movies is actually not the best way to live. A glass dome would pop like a balloon from the internal air pressure and
+                let in too much deadly radiation. Instead, we would use a <b>"Modular Subsurface Strategy."</b> Here is how we actually implement the technologies to build our
+                home:
+
+
+            </p>
+
+            <ul>
+                <li>1. The "Basement" House (Living Underground)
+                    Instead of building on top of the rocks, we use our Titanium drills (See 'Newfound Element' header for more information) to dig into the ground or use natural caves.
+                    <br>
+                    Why: The planet's "Rocky Surface" is our best shield. 5 meters of dirt and rock above your head protects you from
+                    100% of solar radiation and small space rocks (micrometeorites).
+                    <br>
+                    The Implementation: We place inflatable, pressurized "liners" inside the caves. These liners hold the air in, while
+                    the rocks hold the structure together.
+                </li>
+                <li>2. The Multi-Layer Dome (For Farming)
+                    We would have domes, but they would be used for agriculture (farming), not living.
+                    The Design: A double-layered dome made of clear, flexible polymer (plastic). Between the two layers, we circulate a
+                    liquid that blocks UV rays.
+                    Implementation: These domes are connected to the underground living quarters by tunnels. We use the 10% CO2 from the
+                    atmosphere to "feed" the plants inside the dome, which in turn gives us the Oxygen we need to breathe.
+                </li>
+                <li>3. Moving Around in 0.17 Gravity
+                    Living in low gravity means your muscles get weak quickly.
+                    Implementation: Inside the base, we would have Centrifuge Gyms (spinning rooms) where the spinning motion creates
+                    "fake
+                    gravity" so colonists can exercise and keep their bones strong.
+                    Transport: Outside, because gravity is so low, we don't need paved roads. We would use Electric Hopping Rovers that
+                    use
+                    small thrusters to "jump" over large craters and rocks, saving energy and time.
+                
+                </li>
+                <li>5. Water and Air (The "Life Support" Room)
+                    In the center of the base is the ECLSS Hub.
+                    Implementation: This is a room filled with tanks of algae and chemical scrubbers. Every time you breathe out, the
+                    air is sucked into vents, cleaned of CO2, and pumped back in. Every drop of waste is sent here to be turned back
+                    into pure drinking water using the Methane/Sabatier system we talked about earlier.
+                </li>
+            </ul>
+
+            <h3>Summary of Dolceterra's Layout</h3>
+            <ul>
+                <li>Underground: Bedrooms, Kitchens, Labs, and Gyms (Safe from radiation).</li>
+                <li>Surface Domes: Greenhouse gardens and "Parks" for sunlight.</li>
+                <li>Connected by: Pressurized tunnels so you never have to wear a spacesuit inside.</li>
+            </ul>
+
+        </div>
+
+        <div class="layout-images">
+            <img src="images/dome.jpg" alt="Dolceterra Living Layout">
+            <img src="images/operate.jpg" alt="Dolceterra Operations Layout">
+            <sub>Here is a layout of how we would live on Dolceterra. These are all mere ideas of how it would look like</sub>
+        </div>
+
+    </section>
+
+    <script type="module" src="main.js"></script>
+    
+    <div id="tactical-modal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="full-screen-image">
+    <div id="caption"></div>
+</div>
+
+<script type="module" src="main.js"></script>
+
+<footer>
+        <div class="credits">
+            <p>Created and Developed by Nawar Razonno | 12/01/26</p>
+        </div>
+    </footer>
+
+<script src="reactor.js"></script>
+
+</body>
+</html>

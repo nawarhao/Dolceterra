@@ -1,0 +1,3386 @@
+html, body { 
+    margin: 0; 
+    padding: 0; 
+    overflow-x: hidden; 
+    background-color: #000;
+    font-family: sans-serif;
+    /* Add these three lines to keep footer at the bottom */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: white;
+    opacity: 100;
+    
+}
+
+#more-info-section {
+    flex-grow: 1; /* This tells the content to expand and push the footer down */
+}
+
+
+/* Change .footer to footer */
+footer {
+    text-align: center;
+    padding: 20px; /* Increased padding */
+    font-size: 0.9rem;
+    color: #888;
+    width: 100%;
+    background-color: #111; /* This is the dark grey color */
+    border-top: 1px solid #3c3c3c;
+    box-sizing: border-box;
+}
+
+
+
+/* --- ANIMATIONS --- */
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: none;
+        background-color: #000;
+        border-bottom: 1px solid #2c2c2c;
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 
+                    0 0 50px #d77fb5; /* Purple glow */
+        background-color: #202020; 
+        border-bottom: 2px solid rgb(58, 58, 58);
+    }
+    100% {
+        box-shadow: none;
+        background-color: #000;
+        border-bottom: 1px solid #333;
+    }
+}
+
+/* --- NAVBAR --- */
+.nav-bar {
+    position: static;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding-top: 20px;
+    background-color: #000; 
+    border-bottom: 1px solid #333;
+    
+
+    /* Intro Animation */
+    opacity: 0 ; 
+    will-change: transform, opacity;
+    animation: slideUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- FIX: STABLE STATE --- */
+/* This stops the slideUp from running again */
+.nav-bar.stable {
+    opacity: 1;
+    animation: none; 
+}
+
+/* --- GLOW STATE --- */
+.nav-bar.blink-glow {
+    /* Override the 'none' animation to show the glow */
+    animation: glowPulse 2s ease-in-out forwards;
+    opacity: 1 !important;
+}
+
+.nav-bar ul {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.nav-bar a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+@keyframes GlowPulse {
+  0% {
+    text-shadow: 0 0 5px #64548a, 0 0 10px #35109a;
+  }
+  50% {
+    /* The glow expands at 50% */
+    text-shadow: 0 0 10px #7d55a3, 0 0 20px #413879, 0 0 30px #744b93; 
+  }
+  100% {
+    text-shadow: 0 0 5px #8563a4, 0 0 10px #6c60b1;
+  }
+}
+
+#special-id {
+    color: #b6d7e7; /* Pink accent for special link */
+    animation: GlowPulse 2s ease-in-out infinite;
+}
+
+@keyframes rainbowMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+#special-id:hover {
+    background: linear-gradient(
+      270deg,
+      rgb(224, 157, 157),
+      rgb(239, 213, 166),
+      rgb(254, 254, 196),
+      rgb(191, 249, 191),
+      rgb(194, 248, 248),
+      rgb(202, 202, 255),
+      rgb(255, 208, 255),
+      rgb(250, 199, 199)
+    );
+    background-size: 800% 800%; /* Large size for smooth animation */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowMove 8s ease infinite;
+    animation: SPINNNNNN 4s linear infinite, rainbowMove 8s ease infinite;
+  }
+
+#special-id:active {
+    transform: translateY(0);
+  }
+
+
+@keyframes SPINNNNNN {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+.nav-bar a:hover {
+    color: #b554a5;
+}
+
+.nav-link.active {
+    color: #f99bb2;
+    text-decoration: underline;
+}
+
+/* --- DROPDOWNS --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 20px; 
+}
+
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    background-color: #222;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+    z-index: 1;
+    border-radius: 5px;
+    top: 100%; 
+    left: 0; 
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    display: block;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: #333;
+    color: #b8677a;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* --- SECTIONS --- */
+#information-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    color: white;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    box-sizing: border-box;
+    
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: slideUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#information-section h2 {
+    font-size: 3.5rem;
+    margin: 0 0 20px 0;
+    font-family: sans-serif;
+    font-weight: bold;
+    letter-spacing: -1px;
+    min-height: 4rem;
+}
+
+#information-section p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    max-width: 700px;
+    font-family: sans-serif;
+    color: #cccccc;
+    margin: 0;
+    min-height: 5rem;
+}
+
+/* --- BUTTONS & CURSOR --- */
+.cursor::after {
+    content: '|';
+    animation: blink 1s step-start infinite;
+}
+
+#scroll-btn {
+    margin-top: 40px;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-family: sans-serif;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    cursor: pointer;
+    opacity: 0; 
+    transition: all 0.5s ease;
+    border-radius: 30px;
+}
+
+#scroll-btn:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateY(-5px);
+}
+
+#scroll-btn:active {
+    transform: translateY(0);
+}
+
+#scroll-btn.visible {
+    opacity: 1;
+}
+
+/* --- PLANET SECTION --- */
+#planet-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    bottom: 100px;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: slideUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.2s;
+    box-shadow: 0 0 30px rgba(125, 36, 137, 0.5);
+}
+
+.planet-overlay {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10%; 
+    left: auto;
+    z-index: 10; 
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    max-width: 350px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    pointer-events: none;
+    line-height: 1.5;
+    text-align: right;
+    letter-spacing: 2px;
+    white-space: pre-wrap;
+}
+
+#container3D {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- MOBILE VIEW FIX --- */
+@media only screen and (max-width: 768px) {
+    
+    /* 1. FIX THE HUGE TEXT */
+    html {
+        font-size: 14px; /* Resets the base scale */
+    }
+    
+    h1, h2, h3, .technology-header {
+        word-wrap: break-word; /* Prevents long words breaking layout */
+        font-size: 2rem !important; /* Force all huge headers to be smaller */
+        line-height: 1.2;
+    }
+
+    #information-section p, .info-text p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    /* 2. FIX THE NAVBAR */
+    .nav-bar {
+        position: static;
+        padding: 10px;
+        background: #000;
+    }
+
+    .nav-bar ul {
+        flex-direction: column; /* Stack links vertically */
+        gap: 15px;
+        padding-bottom: 20px;
+    }
+
+    /* 3. FIX THE SQUASHED IMAGE & LAYOUT */
+    .info-container {
+        flex-direction: column; /* Stack image on top of text */
+        height: auto;
+        padding: 20px;
+    }
+
+    .info-image {
+        width: 100%;
+        /* THIS WAS THE PROBLEM BEFORE: */
+        height: auto !important; 
+        max-height: 300px;
+        margin-bottom: 20px;
+    }
+
+    /* 4. FIX THE TECHNOLOGY SECTION OVERFLOW */
+    #technology-section {
+        padding-top: 20px;
+        overflow-x: hidden; /* Stop side-scrolling */
+    }
+
+    .examples-technology, 
+    .communication-technology, 
+    .living-method {
+        padding: 15px; /* Less padding inside boxes */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 5. FIX THE 3D PLANET CONTAINER */
+    #planet-section {
+        height: 50vh; /* Only take half screen on mobile */
+        margin-bottom: 50px;
+    }
+    
+    .planet-overlay {
+        position: relative;
+        top: 0;
+        right: 0;
+        transform: none;
+        text-align: center;
+        padding: 20px;
+        width: 100%;
+    }
+}
+
+/* Update credits to remove the "sticky" position which causes layout gaps */
+.credits {
+    background-color: transparent; /* Let the footer handle the color */
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 0.9rem;
+    font-family: sans-serif;
+}
+
+/* --- NEW SECTION: IMAGE & INFO --- */
+#more-info-section {
+    width: 100%;
+    min-height: 100vh; /* Takes up at least one full screen */
+    background-color: #050505; /* Slightly lighter than pure black for contrast */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 20; /* Sits on top of everything */
+}
+
+.info-container {
+    display: flex;
+    flex-direction: row; /* Side by side */
+    max-width: 1200px;
+    width: 100%;
+    gap: 50px; /* Space between image and text */
+    align-items: center;
+}
+
+/* Image Styling */
+.info-image {
+    flex: 1; /* Takes up half the space */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(125, 36, 137, 0.3); /* Purple glow matching your theme */
+}
+
+.info-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.info-image img:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Text Styling */
+.info-text {
+    flex: 1; /* Takes up the other half */
+    color: white;
+    font-family: sans-serif;
+}
+
+.info-text h3 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #ee7896; /* Pink accent color */
+    font-family: 'Orbitron', sans-serif; /* Using your font */
+}
+
+.info-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media only screen and (max-width: 768px) {
+    .info-container {
+        flex-direction: column; /* Stack them on phone */
+        text-align: center;
+    }
+
+    .info-image {
+        margin-bottom: 30px;
+        height: 50px;
+        width: 300px;
+    }
+}
+
+/* --- UNIVERSAL PAGE ANIMATION --- */
+/* This applies the slide-up effect to all main content sections 
+   on your other pages (About, Technologies, etc.) 
+*/
+
+/* 1. Target common page containers */
+body > section, 
+body > main, 
+body > div.container, 
+body > div.wrapper {
+    /* Set initial state to hidden */
+    opacity: 0; 
+    
+    /* Apply the smooth slide up animation */
+    /* Using the same timing (1.8s) and easing as your homepage */
+    animation: slideUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Optional: Add a slight delay for content so the Navbar appears first */
+/* This makes it look more "premium" */
+body > section, 
+body > main {
+    animation-delay: 0.2s;
+}
+
+/* NOTE: Since your Homepage uses specific IDs (like #planet-section), 
+   those IDs are stronger than this code, so your Homepage 
+   will NOT be messed up by this. It's safe! 
+*/
+
+/* --- SCI-FI LOGO --- */
+.logo-container {
+    position: absolute; /* Place it top-left */
+    left: 40px;
+    top: 25px; /* Adjust to align with your links */
+    z-index: 1001;
+}
+
+.scifi-logo {
+    font-family: 'Courier New', monospace; /* Monospace looks techy */
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 5px; /* Wide spacing = Sci-Fi look */
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    padding: 5px 10px;
+}
+
+.scifi-logo:hover {
+    color: #ee7896; /* Your theme pink */
+    border: 1px solid #ee7896;
+    box-shadow: 0 0 15px rgba(238, 120, 150, 0.5);
+    text-shadow: 0 0 10px #ee7896;
+    letter-spacing: 8px; /* Expands when you hover */
+}
+
+.scifi-logo span {
+    color: #7d2489; /* Make the 'D' purple */
+}
+
+/* =========================================
+   🚀 ULTRA-INTERACTIVE TECH PAGE UPGRADE
+   ========================================= */
+
+/* 1. MAIN CONTAINER SETUP */
+#technology-section {
+    padding-bottom: 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    perspective: 1000px; /* Adds 3D depth for animations */
+}
+
+/* 2. THE GLOWING HEADER */
+.technology-header {
+    font-family: 'Courier New', monospace;
+    font-size: 4.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.2); /* Outline text */
+    position: relative;
+    display: inline-block;
+    margin-bottom: 50px;
+    transition: all 0.5s ease;
+}
+
+/* Fill the text with color on hover */
+.technology-header:hover {
+    -webkit-text-stroke: 2px #ee7896;
+    text-shadow: 0 0 30px #ee7896, 0 0 10px #7d2489;
+    transform: scale(1.05);
+}
+
+.first-header {
+    text-align: center;
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #ee7896, #fff, #7d2489);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 3s linear infinite; /* Moving gradient */
+    margin-bottom: 60px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* 3. INTRO PARAGRAPHS (The Briefing) */
+.paragraph-technology {
+    text-align: left;
+    padding: 0 20px;
+    border-left: 2px dashed #444;
+    margin-bottom: 50px;
+}
+
+.paragraph-technology p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+.paragraph-technology:hover p {
+    color: #fff;
+}
+
+/* 4. THE DATA CARDS (The Interactive Part) */
+/* We target all three main sections */
+.examples-technology, 
+.communication-technology, 
+.living-method {
+    background: rgba(15, 15, 20, 0.7); /* Dark Glass */
+    backdrop-filter: blur(5px);
+    border: 1px solid #333;
+    padding: 50px;
+    margin: 60px 0;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+    cursor: crosshair; /* Sci-fi targeting cursor */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* THE HOVER EFFECT: Lift up + Neon Glow + Border Change */
+.examples-technology:hover, 
+.communication-technology:hover, 
+.living-method:hover {
+    transform: translateY(-10px) scale(1.01);
+    border-color: #ee7896;
+    box-shadow: 0 0 25px rgba(238, 120, 150, 0.15), 
+                inset 0 0 20px rgba(125, 36, 137, 0.1);
+    background: rgba(20, 20, 25, 0.95);
+}
+
+/* THE "CORNER BRACKETS" EFFECT */
+/* This creates sci-fi corners that appear on hover */
+.examples-technology::before, .examples-technology::after,
+.communication-technology::before, .communication-technology::after,
+.living-method::before, .living-method::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+/* Top Left & Bottom Right positions */
+.examples-technology::before, .communication-technology::before, .living-method::before {
+    top: -2px; left: -2px;
+    border-top-color: transparent;
+    border-left-color: transparent;
+}
+.examples-technology::after, .communication-technology::after, .living-method::after {
+    bottom: -2px; right: -2px;
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+}
+
+/* When Hovered, show the brackets */
+.examples-technology:hover::before, .communication-technology:hover::before, .living-method:hover::before {
+    border-top-color: #ee7896;
+    border-left-color: #ee7896;
+    width: 40px; height: 40px;
+}
+.examples-technology:hover::after, .communication-technology:hover::after, .living-method:hover::after {
+    border-bottom-color: #ee7896;
+    border-right-color: #ee7896;
+    width: 40px; height: 40px;
+}
+
+/* 5. DATA HEADERS */
+.examples-technology h2, 
+.communication-technology h2, 
+.living-method h3 {
+    color: #ee7896;
+    font-family: 'Orbitron', sans-serif; /* Fallback to sans-serif if not loaded */
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* 6. TACTICAL LISTS */
+#technology-section ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#technology-section li {
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid #555;
+    font-size: 1rem;
+    color: #bbb;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* List Item Hover */
+#technology-section li:hover {
+    background: rgba(125, 36, 137, 0.15); /* Purple tint */
+    border-left: 6px solid #ee7896; /* Thick Pink Bar */
+    padding-left: 35px; /* Slide Text Right */
+    color: white;
+    box-shadow: 0 0 15px rgba(238, 120, 150, 0.1);
+}
+
+/* Add a tiny "Scan" line effect on hover */
+#technology-section li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: 0.5s;
+}
+
+#technology-section li:hover::after {
+    left: 100%; /* Whoosh effect */
+    transition: 0.5s;
+}
+
+/* 7. HOLOGRAPHIC IMAGES */
+.dsn-image {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+    size: 1000px;
+
+}
+.ECLSS-images, .dsn-image, .layout-images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.ECLSS-images img, .dsn-image img, .layout-images img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    border: 1px solid #333;
+    /* The "Offline" Look */
+    filter: sepia(20%) hue-rotate(240deg) saturate(60%) contrast(1.2); 
+    opacity: 0.8;
+    transition: all 0.5s ease;
+}
+
+/* Image Hover - "Online" Look */
+.ECLSS-images img:hover, .dsn-image img:hover, .layout-images img:hover {
+    filter: none; /* Restore original color */
+    opacity: 1;
+    transform: scale(1.03);
+    border-color: #00ffcc; /* Sci-fi cyan border */
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+}
+
+/* Image Captions */
+sub {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #666;
+    font-family: monospace;
+    margin-top: 10px;
+    font-size: 0.8rem;
+}
+
+/* Layout Grid Fix */
+.layout-images img {
+    max-width: 48%; /* fit two side by side */
+}
+
+/* RESPONSIVE */
+@media only screen and (max-width: 768px) {
+    .layout-images img {
+        max-width: 100%; /* Stack on mobile */
+    }
+    .technology-header {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    .examples-technology, 
+    .communication-technology, 
+    .living-method {
+        padding: 25px; /* Less padding on mobile */
+    }
+}
+
+/* =========================================
+   🖼️ UNIFORM "HOLO-FRAME" IMAGE FIX
+   ========================================= */
+
+/* 1. RESET ALL IMAGE CONTAINERS */
+/* This forces the containers to behave like consistent grids */
+.ECLSS-images, 
+.dsn-image, 
+.layout-images {
+    display: flex;             /* Aligns items side-by-side or centered */
+    justify-content: center;   /* Centers them */
+    align-items: center;       /* Vertically aligns them */
+    gap: 20px;                 /* Space between images */
+    width: 100%;
+    margin: 40px 0;            /* Spacing from text */
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. FORCE THE IMAGES TO BE THE SAME SIZE */
+.ECLSS-images img, 
+.dsn-image img, 
+.layout-images img {
+    /* Fixed Dimensions - The Magic Part */
+    width: 100%;               /* Fill the available width */
+    max-width: 600px;          /* But don't get wider than this */
+    height: 350px;             /* FORCE everyone to be this height */
+    
+    /* Smart Crop - Prevents Squishing */
+    object-fit: cover;         
+    
+    /* Style - Keep the Sci-Fi look */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    background-color: #000;    /* Background in case image loads slow */
+}
+
+/* 3. SPECIFIC LAYOUT: The "Layout" section has 2 images */
+/* We want these to sit side-by-side and share space */
+.layout-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    max-width: 1000px; /* Restrict total width */
+    margin: 40px auto; /* Center the grid */
+}
+
+.layout-images img {
+    max-width: 100%; /* Let them fill their grid cell */
+    height: 300px;   /* Slightly shorter since they are side-by-side */
+}
+
+/* 4. MOBILE ADJUSTMENT */
+/* On phones, stack everything and make heights smaller */
+@media only screen and (max-width: 768px) {
+    .layout-images {
+        grid-template-columns: 1fr; /* Stack into 1 column */
+    }
+
+    .ECLSS-images img, 
+    .dsn-image img, 
+    .layout-images img {
+        height: 250px; /* Smaller height for phone screens */
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   🔍 TACTICAL LIGHTBOX (FULL SCREEN)
+   ========================================= */
+
+/* The Background Overlay (Hidden by default) */
+.modal {
+    display: none; /* Hidden */
+    position: fixed; 
+    z-index: 10000; /* Sit on top of EVERYTHING */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(10, 10, 15, 0.95); /* Deep dark blue/black */
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s;
+}
+
+/* The Image Itself */
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    border: 2px solid #ee7896; /* Neon Pink Border */
+    box-shadow: 0 0 50px rgba(238, 120, 150, 0.2);
+    border-radius: 5px;
+    animation: zoomIn 0.3s;
+}
+
+/* The 'X' Close Button */
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #f1f1f1;
+    font-size: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    font-family: sans-serif;
+    text-shadow: 0 0 10px #ee7896;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #ee7896;
+    text-decoration: none;
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+/* Animation for opening */
+@keyframes zoomIn {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
+
+@keyframes fadeIn {
+    from {opacity:0} 
+    to {opacity:1}
+}
+
+/* Add a pointer cursor to your images so people know they are clickable */
+.ECLSS-images img, 
+.dsn-image img, 
+.layout-images img {
+    cursor: zoom-in;
+}
+
+/* FORCE POPUP TO FRONT */
+.modal {
+    z-index: 9999999 !important; /* Forces it above everything else */
+}
+
+/* Ensure the image inside is clickable and visible */
+.modal-content {
+    pointer-events: auto;
+    position: relative;
+    z-index: 10000000;
+}
+
+/* =======================================================
+   🌿 SYSTEMS.HTML REDESIGN: THE "LIVING INTERFACE"
+   ======================================================= */
+
+/* 1. Scope everything to the specific Ecology Sections to protect other pages */
+#bio-systems, #mechanisms-ecology {
+    position: relative;
+    color: #f0fff4; /* Very pale green text */
+    font-family: 'Trebuchet MS', 'Lucida Sans', sans-serif; /* Softer font */
+}
+
+/* 2. BACKGROUND: The "Deep Ocean/Space" Organic Vibe */
+/* We target the paragraphs/wrappers to create a new background feel */
+#bio-systems .paragraphs, 
+#mechanisms-ecology .mechanisms-ecology-explanation {
+    background: linear-gradient(160deg, #021a1a 0%, #064e3b 100%);
+    border-radius: 50px 50px 50px 5px; /* Organic leaf shape */
+    padding: 60px;
+    margin: 50px auto;
+    max-width: 1000px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 
+                inset 0 0 60px rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a floating "glow" behind the text */
+#bio-systems .paragraphs::before,
+#mechanisms-ecology .mechanisms-ecology-explanation::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+    animation: rotateGlow 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 3. HEADERS: Floating and Soft */
+#bio-systems h2, #mechanisms-ecology h2, 
+#bio-systems h3, #mechanisms-ecology h3 {
+    position: relative;
+    z-index: 2;
+    color: #6ee7b7; /* Bright Mint */
+    text-transform: none; /* Remove "Tech" uppercase */
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(110, 231, 183, 0.5);
+}
+
+#bio-systems h2, #mechanisms-ecology h2 {
+    font-size: 3rem;
+    border-bottom: none;
+    background: -webkit-linear-gradient(#fff, #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 4. IMAGES: The "Cell Blob" Shape (CRUCIAL CHANGE) */
+/* This removes the "square" look entirely */
+.fsp-image img, .ISRU-images img, .sabatier-image img, .cea-image img, 
+.bsf-diagram img, .carbon-cycle-diagram img, .nitrogen-cycle-diagram img, 
+.potassium-cycle-diagram img, .vacuum-distilation-diagram img, .anaerobic-diagram img {
+
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; /* BLOB SHAPE */
+    border: 4px solid rgba(110, 231, 183, 0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: all 0.5s ease-in-out;
+    animation: breathing 6s ease-in-out infinite; /* Make them breathe */
+    display: block;
+    margin: 40px auto;
+    max-width: 80%;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+/* Hovering makes the blob "tighten" and glow */
+#bio-systems img:hover, #mechanisms-ecology img:hover {
+    border-radius: 20px; /* Snaps back to rounded square */
+    transform: scale(1.1) rotate(2deg);
+    border-color: #6ee7b7;
+    filter: brightness(1.2);
+    box-shadow: 0 0 50px rgba(110, 231, 183, 0.6);
+    cursor: zoom-in;
+}
+
+@keyframes breathing {
+    0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: scale(1); }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: scale(1.02); }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: scale(1); }
+}
+
+/* 5. DIAGRAM CONTAINERS: Remove the boxes */
+.fsp-image, .ISRU-images, .sabatier-image, .cea-image, .bsf-diagram, 
+.carbon-cycle-diagram, .nitrogen-cycle-diagram, .potassium-cycle-diagram, 
+.vacuum-distilation-diagram, .anaerobic-diagram {
+    background: transparent !important; /* Remove grey box */
+    border: none !important;
+    padding: 0;
+}
+
+/* 6. LISTS: Floating Bubbles */
+#bio-systems ul li, #mechanisms-ecology ul li {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 20px 30px;
+    margin: 15px 0;
+    border-left: none; /* Remove "tech" line */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+#bio-systems ul li::before, #mechanisms-ecology ul li::before {
+    content: '●';
+    color: #6ee7b7;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    animation: pulseDot 2s infinite;
+}
+
+#bio-systems ul li:hover {
+    background: rgba(110, 231, 183, 0.1);
+    transform: translateX(20px) scale(1.02);
+    border-color: #6ee7b7;
+}
+
+/* 7. DEFINITION LISTS (Producers/Consumers) */
+#bio-systems dl dt {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-top: 40px;
+    text-align: center;
+    background: rgba(6, 78, 59, 0.8);
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#bio-systems dl dd {
+    border-left: 2px dashed rgba(110, 231, 183, 0.3);
+    padding: 20px;
+    margin: 10px 0 40px 20px;
+    font-style: italic;
+    color: #d1fae5;
+}
+
+/* 8. CAPTIONS */
+sub {
+    display: block;
+    text-align: center;
+    font-family: monospace;
+    color: #6ee7b7;
+    margin-top: -20px;
+    opacity: 0.8;
+}
+
+/* 9. THE INTERACTIVE MAGIC WORDS (From the JS) */
+.interactive-word {
+    color: #fb7185; /* Soft Coral Pink instead of Neon */
+    font-weight: bold;
+    border-bottom: 2px wavy #fb7185; /* Wavy line = Organic */
+    cursor: help;
+    transition: 0.3s;
+}
+
+.interactive-word:hover {
+    background: #fb7185;
+    color: #fff;
+    border-radius: 5px;
+    padding: 2px 5px;
+}
+
+/* THE POPUP BOX (Organic Style) */
+#magic-tooltip {
+    background: rgba(20, 40, 35, 0.95); /* Deep swamp green */
+    border: 1px solid #6ee7b7;
+    border-radius: 15px; /* Rounded corners */
+    color: #fff;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    font-family: 'Trebuchet MS', sans-serif;
+    line-height: 1.5;
+}
+
+/* =======================================================
+   ✨ PHASE 2: THE "LIVING" ADD-ONS (MORE FX)
+   ======================================================= */
+
+/* 1. GLOBAL ATMOSPHERE: The "Deep Water" Particulates
+   This adds a subtle drifting texture over the whole section 
+   to make it feel like you are looking through water or a microscope. */
+#bio-systems::after, #mechanisms-ecology::after {
+    content: "";
+    position: fixed; /* Covers viewport relative to container */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(rgba(110, 231, 183, 0.1) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px, 30px 30px;
+    background-position: 0 0, 25px 25px;
+    opacity: 0.6;
+    z-index: 0; /* Behind text, in front of background */
+    pointer-events: none; /* Let clicks pass through */
+    animation: driftSpores 60s linear infinite;
+}
+
+@keyframes driftSpores {
+    0% { background-position: 0 0, 25px 25px; }
+    100% { background-position: 100px 100px, 125px 125px; }
+}
+
+/* 2. TEXT SELECTION: Bio-Luminescent Highlight 
+   When the user highlights text, it turns into "Neon Algae" */
+#bio-systems ::selection, #mechanisms-ecology ::selection {
+    background: #6ee7b7; /* Mint Green */
+    color: #022c22; /* Dark swamp green */
+    text-shadow: 0 0 10px #fff;
+}
+
+/* 3. HEADERS: The "Jellyfish" Wobble
+   When hovering over H2/H3, they will wobble slightly like jelly. */
+#bio-systems h2:hover, #mechanisms-ecology h2:hover,
+#bio-systems h3:hover, #mechanisms-ecology h3:hover {
+    animation: jellyWobble 0.8s both;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="fill:white; stroke:#6ee7b7;"><circle cx="10" cy="10" r="5"/></svg>'), auto;
+}
+
+@keyframes jellyWobble {
+    0% { transform: scale(1, 1); }
+    30% { transform: scale(1.25, 0.75); }
+    40% { transform: scale(0.75, 1.25); }
+    50% { transform: scale(1.15, 0.85); }
+    65% { transform: scale(0.95, 1.05); }
+    75% { transform: scale(1.05, 0.95); }
+    100% { transform: scale(1, 1); }
+}
+
+/* 4. IMAGES: The "Sonar" Ripple Effect
+   This creates expanding rings around your blob images when hovered. */
+#bio-systems img:hover, #mechanisms-ecology img:hover {
+    /* Keep existing hover styles, just add animation name */
+    animation: sonarPulse 1.5s infinite;
+}
+
+@keyframes sonarPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(110, 231, 183, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(110, 231, 183, 0);
+    }
+}
+
+/* 5. INTERACTIVE WORDS: The "Sprouting" Effect
+   When hovering the interactive words, a tiny leaf icon appears. */
+.interactive-word::after {
+    content: '🌱';
+    font-size: 0.8rem;
+    position: absolute;
+    margin-left: 5px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.interactive-word:hover::after {
+    opacity: 1;
+    transform: translateY(-10px) rotate(20deg);
+}
+
+/* 6. LIST ITEMS: The "Cell Division"
+   When you click or hover a list item hard, the border flows like liquid. */
+#bio-systems ul li:active, #mechanisms-ecology ul li:active {
+    transform: scale(0.98);
+    border-color: #fb7185; /* Pink reaction */
+}
+
+/* 7. SCROLLBAR: The "Vine"
+   Custom scrollbar that looks like a plant stem for Webkit browsers. */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #021a1a; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#064e3b, #6ee7b7, #064e3b); 
+    border-radius: 10px;
+    border: 2px solid #021a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #34d399; 
+}
+
+/* 8. CONTAINER BORDER: Living Light 
+   The main text box border will slowly cycle colors like a breathing organism. */
+#bio-systems .paragraphs, 
+#mechanisms-ecology .mechanisms-ecology-explanation {
+    animation: borderBreathe 8s infinite alternate;
+}
+
+@keyframes borderBreathe {
+    0% { border-color: rgba(255, 255, 255, 0.1); }
+    50% { border-color: rgba(110, 231, 183, 0.5); box-shadow: 0 0 30px rgba(110, 231, 183, 0.2); }
+    100% { border-color: rgba(255, 255, 255, 0.1); }
+}
+
+/* =========================================
+   ☣️ BIO-SECURITY LOADING SCREEN STYLES
+   ========================================= */
+
+/* 1. The Full Screen Overlay */
+#bio-lock-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000; /* Pitch black */
+    z-index: 999999; /* On top of EVERYTHING */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace; /* Old school terminal font */
+    color: #00ff9d; /* Bio Green */
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 2. The Container */
+.bio-lock-content {
+    text-align: center;
+    position: relative;
+    width: 300px;
+}
+
+/* 3. The Pulsing Biohazard Symbol */
+.bio-hazard-symbol {
+    font-size: 5rem;
+    color: #ff3333; /* Danger Red */
+    margin-bottom: 20px;
+    animation: pulseWarning 1s infinite alternate;
+}
+
+@keyframes pulseWarning {
+    0% { text-shadow: 0 0 10px #ff0000; opacity: 1; }
+    100% { text-shadow: 0 0 30px #ff0000; opacity: 0.7; }
+}
+
+/* 4. The Scanning Laser Line */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #00ff9d;
+    box-shadow: 0 0 10px #00ff9d;
+    animation: scanDown 2s ease-in-out infinite;
+}
+
+@keyframes scanDown {
+    0% { top: -20px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* 5. Text Styling */
+#bio-status-text {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #004d40;
+    padding-bottom: 10px;
+}
+
+.bio-warning {
+    color: #ff3333;
+    font-size: 0.7rem;
+    margin-top: 10px;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* 6. The Loading Bar */
+.bio-progress-container {
+    width: 100%;
+    height: 10px;
+    background: #0d1f21;
+    border: 1px solid #004d40;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bio-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        #00ff9d,
+        #00ff9d 10px,
+        #00cc7a 10px,
+        #00cc7a 20px
+    );
+    box-shadow: 0 0 10px #00ff9d;
+    transition: width 0.5s linear;
+}
+
+/* 7. The "Open" Animation (When finished) */
+.access-granted {
+    animation: slideUpFade 1s forwards ease-in-out;
+}
+
+@keyframes slideUpFade {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+}
+
+/* =================================================================
+   💎 PROJECT: TITANIUM VOID | PRO-MOTION INTERFACE
+   ================================================================= */
+
+/* --- 1. THE VOID (BACKGROUND) --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #050507; /* Deepest warm black */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    color: #f5f5f7;
+    -webkit-font-smoothing: antialiased;
+}
+
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999;
+    background: radial-gradient(circle at 50% 50%, #1c1c1e 0%, #000000 120%);
+    perspective: 1000px; /* Standard lens perspective */
+}
+
+#titanium-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8; /* Subtle blend */
+    mix-blend-mode: screen;
+}
+
+/* --- 2. THE UI GLASS LAYER --- */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    padding: 60px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    
+    /* 3D PARALLAX CONTAINER */
+    transform-style: preserve-3d;
+    transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1); /* Apple's eased curve */
+}
+
+/* --- 3. HUD ELEMENTS (MINIMALIST) --- */
+.hud-corner {
+    position: relative;
+    /* The "Apple Glass" Effect */
+    background: rgba(255, 255, 255, 0.03); 
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px 24px;
+    
+    /* Typography */
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #86868b; /* Apple Grey */
+    text-transform: uppercase;
+    
+    box-shadow: 
+        0 4px 24px -1px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+    opacity: 0;
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.top-left { animation-delay: 0.2s; }
+.top-right { align-self: flex-end; text-align: right; animation-delay: 0.3s; }
+.bottom-left { animation-delay: 0.4s; }
+.bottom-right { align-self: flex-end; text-align: right; animation-delay: 0.5s; }
+
+/* Data Rows */
+.hud-row {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.hud-row span { color: #f5f5f7; } /* White data */
+
+/* --- 4. CENTER STAGE (THE MONOLITH) --- */
+.center-stage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(40px); /* Physically closer */
+    text-align: center;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+/* THE TITLE */
+.mega-title {
+    font-size: 8vh; /* Large but scalable */
+    font-weight: 700;
+    letter-spacing: -0.02em; /* Tight tracking */
+    margin: 0;
+    
+    /* Titanium Gradient Text */
+    background: linear-gradient(135deg, #ffffff 0%, #a1a1a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.15));
+    opacity: 0;
+    animation: scaleIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtitle */
+.subtitle-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 1.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.line {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #86868b, transparent);
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #86868b;
+    font-weight: 500;
+}
+
+/* --- 5. THE BUTTON (FROSTED PILL) --- */
+#initialize-btn {
+    appearance: none;
+    border: none;
+    outline: none;
+    margin-top: 20px;
+    
+    /* Glass Pill */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    
+    padding: 18px 48px;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Text */
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1.5s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hover Physics */
+#initialize-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Click Physics */
+#initialize-btn:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Button Glow (Subtle) */
+.btn-glare {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+}
+
+#initialize-btn:hover .btn-glare {
+    opacity: 0.1;
+    transform: scale(1);
+}
+
+/* --- 6. ANIMATIONS --- */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Classes for JS */
+.fade-out-ui {
+    opacity: 0 !important;
+    transform: scale(1.05);
+    filter: blur(20px);
+}
+
+/* =========================================
+   🚀 WARP DRIVE UI EXIT
+   ========================================= */
+
+/* Overwrite the previous fade-out class */
+/* =========================================
+   🚀 HYPERSPACE UI WARP (FINAL FIX)
+   ========================================= */
+
+/* Force this class to override the fade-in */
+/* =========================================
+   🚀 HYPERSPACE UI WARP
+   ========================================= */
+
+.fade-out-ui {
+    /* 0.8s Duration to match the JS timer */
+    animation: hyperspaceExit 0.8s cubic-bezier(0.7, 0, 0.84, 0) forwards !important;
+    pointer-events: none;
+    will-change: transform, opacity, filter;
+    transform-origin: center center;
+}
+
+@keyframes hyperspaceExit {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+    10% {
+        /* Tiny shrink before explosion */
+        transform: scale(0.95);
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        /* Massive expansion towards user */
+        transform: scale(15); 
+        /* Motion blur */
+        filter: blur(20px);
+        /* Letter spacing stretches out */
+        letter-spacing: 50px;
+    }
+}
+
+/* =========================================
+   🌌 GLOBAL UNIVERSE SETTINGS
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+:root {
+    --deep-space: #050505;
+    --neon-blue: #00f0ff;
+    --holo-teal: #00ffaa;
+    --alert-red: #ff2a2a; /* For "Missing" items */
+    --glass-panel: rgba(10, 20, 30, 0.75);
+    --border-color: rgba(0, 240, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--deep-space);
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
+        linear-gradient(0deg, transparent 24%, rgba(0, 240, 255, .03) 25%, rgba(0, 240, 255, .03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .03) 75%, rgba(0, 240, 255, .03) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 240, 255, .03) 25%, rgba(0, 240, 255, .03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .03) 75%, rgba(0, 240, 255, .03) 76%, transparent 77%, transparent);
+    background-size: 100% 100%, 50px 50px, 50px 50px;
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   🛰️ NAVIGATION (Kept consistent)
+   ========================================= */
+.nav-bar {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-bar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-bar a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+    padding: 5px 10px;
+}
+
+.nav-bar a:hover, #special-id {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    border-bottom: 2px solid var(--neon-blue);
+}
+
+/* Dropdown Styling */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: rgba(5, 5, 5, 0.95);
+    min-width: 200px;
+    box-shadow: 0 0 15px var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    z-index: 1;
+    top: 100%;
+    left: 0;
+}
+.dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+}
+.dropdown:hover .dropdown-content { display: block; animation: slideDown 0.3s ease; }
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   ⚠️ SECTION 1: MISSING TECH (DIAGNOSTICS)
+   ========================================= */
+#missing-technologies-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* 1. Main Container Style */
+.missing-techo-explanation {
+    background: linear-gradient(135deg, rgba(20,0,0,0.6) 0%, rgba(10,10,10,0.8) 100%);
+    border: 1px solid var(--alert-red);
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255, 42, 42, 0.1);
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* The "Warning" Strip on the side */
+.missing-techo-explanation::before {
+    content: '';
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--alert-red),
+        var(--alert-red) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+/* 2. Glitchy Header */
+.missing-techo-explanation h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: var(--alert-red);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0px #000;
+    position: relative;
+    display: inline-block;
+}
+
+/* Cool pulsing underline for header */
+.missing-techo-explanation h2::after {
+    content: 'SYSTEM_INCOMPLETE';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    color: rgba(255, 42, 42, 0.6);
+}
+
+.missing-techo-explanation p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 2rem;
+    max-width: 800px;
+}
+
+/* 3. The Interactive List Cards */
+.missing-techo-explanation ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.missing-techo-explanation li {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid #555;
+    padding: 20px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    cursor: crosshair;
+}
+
+.missing-techo-explanation li b {
+    color: var(--neon-blue);
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Hover Effect: Card Lights Up */
+.missing-techo-explanation li:hover {
+    background: rgba(255, 42, 42, 0.1); /* Red Tint */
+    border-left: 5px solid var(--alert-red);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Add a "MISSING" stamp on hover */
+.missing-techo-explanation li:hover::after {
+    content: '[ CRITICAL GAP ]';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.7rem;
+    color: var(--alert-red);
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: blink 1s infinite;
+}
+
+/* =========================================
+   🛠️ SECTION 2: SOLUTIONS (BLUEPRINTS)
+   ========================================= */
+
+/* Escaping the ? symbol in the class name */
+.what-should-be-developed\? {
+    background: var(--glass-panel);
+    border: 1px solid var(--neon-blue);
+    padding: 3rem;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.05);
+}
+
+/* Corner Decorations (Sci-Fi Brackets) */
+.what-should-be-developed\?::after,
+.what-should-be-developed\?::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--neon-blue);
+    transition: 0.5s ease;
+}
+
+.what-should-be-developed\?::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.what-should-be-developed\?::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+.what-should-be-developed\? h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* 1. Concepts Styling */
+.what-should-be-developed\? h4 {
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
+    color: var(--holo-teal);
+    padding: 15px;
+    font-family: 'Orbitron', sans-serif;
+    border-top: 1px solid var(--holo-teal);
+    border-bottom: 1px solid var(--holo-teal);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.what-should-be-developed\? p {
+    font-size: 1.1rem;
+    color: #aaddff;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+/* 2. The Holographic Image Container */
+.ntp-diagram {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 2rem auto;
+    border: 2px dashed var(--neon-blue); /* Blueprint style border */
+    padding: 10px;
+    background: rgba(0, 20, 40, 0.6);
+    overflow: hidden; /* Contains the scan line */
+}
+
+/* The Image itself */
+.ntp-diagram img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: sepia(100%) hue-rotate(170deg) saturate(200%) contrast(1.2); /* Makes image look blue/holographic */
+    opacity: 0.9;
+    transition: 0.5s ease;
+}
+
+.ntp-diagram:hover img {
+    filter: none; /* Reveal true colors on hover */
+    opacity: 1;
+}
+
+/* 3. The Scanning Animation */
+.ntp-diagram::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 20px var(--neon-blue);
+    animation: scan 3s linear infinite;
+    z-index: 2;
+    opacity: 0.7;
+}
+
+/* Blueprint Grid Overlay */
+.ntp-diagram::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+/* =========================================
+   🎞️ ANIMATIONS
+   ========================================= */
+
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    .missing-techo-explanation h2 { font-size: 2rem; }
+    .missing-techo-explanation ul { grid-template-columns: 1fr; }
+    .ntp-diagram { width: 100%; }
+}
+
+/* =========================================
+   ⚡ SYSTEM OVERRIDE: NUCLEAR INTERFACE v9.0
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+:root {
+    --void-black: #030305;
+    --neon-cyan: #00f3ff;
+    --plasma-green: #39ff14;
+    --critical-red: #ff003c;
+    --hazard-yellow: #fcee0a;
+    --hologram-blue: rgba(0, 243, 255, 0.15);
+    --grid-color: rgba(0, 243, 255, 0.05);
+}
+
+/* =========================================
+   🌌 IMMERSIVE HYPER-GRID BACKGROUND
+   ========================================= */
+body {
+    background-color: var(--void-black);
+    /* Complex moving grid background */
+    background-image: 
+        linear-gradient(0deg, transparent 24%, var(--grid-color) 25%, var(--grid-color) 26%, transparent 27%, transparent 74%, var(--grid-color) 75%, var(--grid-color) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, var(--grid-color) 25%, var(--grid-color) 26%, transparent 27%, transparent 74%, var(--grid-color) 75%, var(--grid-color) 76%, transparent 77%, transparent);
+    background-size: 50px 50px;
+    animation: grid-scroll 20s linear infinite;
+    font-family: 'Rajdhani', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: crosshair; /* Makes the mouse look like a targeting reticle */
+}
+
+/* Custom Scrollbar for the Tech Feel */
+::-webkit-scrollbar { width: 10px; background: #000; }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 5px; box-shadow: 0 0 10px var(--neon-cyan); }
+
+/* =========================================
+   🛡️ NAVBAR PROTECTION PROTOCOL
+   ========================================= */
+.nav-bar {
+    z-index: 10000; /* Stays above the crazy effects */
+    background: #000; /* Ensure visibility */
+}
+
+/* =========================================
+   ⚡ MAIN CONTAINER: THE HUD
+   ========================================= */
+.electricity-section {
+    perspective: 1500px; /* Enables 3D space */
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.electricity-explanation {
+    background: rgba(10, 15, 20, 0.7);
+    border: 1px solid var(--neon-cyan);
+    padding: 4rem;
+    position: relative;
+    backdrop-filter: blur(15px);
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.1),
+        inset 0 0 50px rgba(0, 243, 255, 0.05);
+    border-radius: 4px;
+    /* The 3D Tilt Effect */
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Hovering over the main card lifts it up */
+.electricity-explanation:hover {
+    transform: rotateX(2deg) translateY(-5px);
+    box-shadow: 
+        0 20px 50px rgba(0, 243, 255, 0.2),
+        inset 0 0 30px rgba(0, 243, 255, 0.1);
+}
+
+/* 4 Corner Brackets (Sci-Fi Look) */
+.electricity-explanation::before, .electricity-explanation::after {
+    content: ''; position: absolute; width: 40px; height: 40px;
+    border: 3px solid var(--neon-cyan); transition: 0.5s;
+}
+.electricity-explanation::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.electricity-explanation::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+.electricity-explanation:hover::before { width: 100%; height: 100%; opacity: 0.1; }
+
+/* =========================================
+   📟 TYPOGRAPHY: GLITCH & DATA
+   ========================================= */
+
+/* Main Title */
+.electricity-explanation h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5rem;
+    text-transform: uppercase;
+    text-align: center;
+    color: #fff;
+    text-shadow: 3px 0 var(--critical-red), -3px 0 var(--neon-cyan);
+    position: relative;
+    animation: noise 3s infinite linear alternate-reverse;
+}
+
+/* Standard Paragraphs */
+.electricity-explanation p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #aaddff;
+    border-left: 2px solid rgba(0, 243, 255, 0.2);
+    padding-left: 20px;
+    margin-bottom: 2rem;
+    transition: 0.3s;
+}
+
+.electricity-explanation p:hover {
+    border-left: 4px solid var(--neon-cyan);
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.05), transparent);
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+/* Subheadings (Scanning Lasers) */
+.electricity-explanation h2 {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-cyan);
+    font-size: 2rem;
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+}
+.electricity-explanation h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--neon-cyan);
+    margin-left: 20px;
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* =========================================
+   ☢️ THE DIAGRAM: CRT MONITOR EFFECT
+   ========================================= */
+.fsp-diagram {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+    border: 5px solid #333;
+    background: #000;
+    border-radius: 20px;
+    overflow: hidden;
+    /* Monitor Glow */
+    box-shadow: 0 0 0 5px #111, 0 0 30px rgba(0, 243, 255, 0.3);
+}
+
+/* The Image inside */
+.fsp-diagram img {
+    width: 100%;
+    display: block;
+    opacity: 0.6;
+    filter: sepia(100%) hue-rotate(180deg) blur(1px); /* Old monitor look */
+    transition: 0.5s ease;
+    mix-blend-mode: screen;
+}
+
+/* Scanlines Overlay */
+.fsp-diagram::before {
+    content: "SYSTEM_OFFLINE";
+    display: flex; justify-content: center; align-items: center;
+    color: var(--neon-cyan); font-family: 'Orbitron'; letter-spacing: 5px;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 3px);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.8;
+    transition: 0.5s;
+}
+
+/* HOVER: Turn the Screen ON */
+.fsp-diagram:hover img {
+    opacity: 1;
+    filter: none; /* Crystal clear */
+    transform: scale(1.05);
+}
+.fsp-diagram:hover::before {
+    opacity: 0.1; /* Scanlines fade */
+    content: ""; /* Text disappears */
+}
+
+/* =========================================
+   ⚡ INTERACTIVE LISTS: THE FUN PART
+   ========================================= */
+
+.electricity-explanation ul, .electricity-explanation dl {
+    list-style: none;
+    padding: 0;
+}
+
+/* --- THE TERMS (Buttons) --- */
+.electricity-explanation dt {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+}
+
+/* --- THE DEFINITIONS (Data) --- */
+.electricity-explanation dd {
+    font-size: 1.1rem;
+    padding: 0 20px;
+    color: #ccc;
+    max-height: 0; /* Hidden by default */
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: 0.5s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* --- INTERACTION LOGIC: Reveal Definition on Hover of DT --- */
+/* Note: Since we can't select next sibling on hover easily in all layouts without JS, 
+   we will style DD to be visible but dim, and light up on hover. 
+   BUT, let's try the adjacent sibling selector for a cool reveal effect */
+
+.electricity-explanation dt:hover + dd,
+.electricity-explanation dd:hover {
+    max-height: 200px; /* Slide open */
+    opacity: 1;
+    padding: 20px;
+    transform: translateY(0);
+    background: rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   🟢 ADVANTAGES: STABLE POWER CELLS
+   ========================================= */
+/* We target the first list (implied by context or order) */
+/* Using general sibling selector from the "Advantages" H3 */
+h3:nth-of-type(1) ~ ul dt, 
+h3:nth-of-type(1) ~ dl dt {
+    background: linear-gradient(90deg, rgba(0, 20, 10, 0.8), transparent);
+    border-left: 5px solid #444;
+    color: #888;
+}
+
+h3:nth-of-type(1) ~ ul dt:hover {
+    border-left: 10px solid var(--plasma-green);
+    color: var(--plasma-green);
+    background: linear-gradient(90deg, rgba(57, 255, 20, 0.2), transparent);
+    padding-left: 40px; /* Slide Text */
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.2);
+}
+
+h3:nth-of-type(1) ~ ul dt:hover::after {
+    content: '[ ENERGY_OPTIMAL ]';
+    position: absolute; right: 20px;
+    font-size: 0.8rem; letter-spacing: 2px;
+}
+
+/* =========================================
+   🔴 DISADVANTAGES: CRITICAL FAILURES
+   ========================================= */
+/* Target the second list (Disadvantages) */
+h3:nth-of-type(2) ~ ul dt,
+h3:nth-of-type(2) ~ dl dt {
+    background: linear-gradient(90deg, rgba(30, 0, 0, 0.8), transparent);
+    border-right: 5px solid #444; /* Border on right for contrast */
+    color: #888;
+    text-align: right; /* Align right for "Enemy" feel */
+}
+
+h3:nth-of-type(2) ~ ul dt:hover {
+    border-right: 10px solid var(--critical-red);
+    color: var(--critical-red);
+    background: linear-gradient(-90deg, rgba(255, 0, 60, 0.2), transparent);
+    padding-right: 40px;
+    text-shadow: 2px 0 #fff; /* Glitch text */
+    animation: shake 0.4s ease infinite; /* SHAKE ANIMATION */
+}
+
+h3:nth-of-type(2) ~ ul dt:hover::after {
+    content: '⚠️ SYSTEM_ERROR';
+    position: absolute; left: 20px;
+    font-size: 0.8rem; letter-spacing: 2px;
+}
+
+/* =========================================
+   🚧 WASTE MANAGEMENT: HAZARD ZONE
+   ========================================= */
+/* Target the paragraphs after the lists */
+.electricity-explanation p:nth-last-of-type(1),
+.electricity-explanation p:nth-last-of-type(2),
+.electricity-explanation p:nth-last-of-type(3),
+.electricity-explanation p:nth-last-of-type(4) {
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(252, 238, 10, 0.05),
+        rgba(252, 238, 10, 0.05) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    border-left: 4px solid var(--hazard-yellow);
+    color: #e0e0e0;
+}
+
+.electricity-explanation p:nth-last-of-type(4)::before {
+    content: "WARNING: RADIOACTIVE MATERIALS";
+    display: block;
+    color: var(--hazard-yellow);
+    font-weight: bold;
+    font-family: 'Orbitron';
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   🎭 ANIMATION LIBRARY
+   ========================================= */
+
+@keyframes grid-scroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+@keyframes noise {
+    0% { clip-path: inset(40% 0 61% 0); }
+    20% { clip-path: inset(92% 0 1% 0); }
+    40% { clip-path: inset(43% 0 1% 0); }
+    60% { clip-path: inset(25% 0 58% 0); }
+    80% { clip-path: inset(54% 0 7% 0); }
+    100% { clip-path: inset(58% 0 43% 0); }
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .electricity-explanation h1 { font-size: 3rem; }
+    .electricity-explanation { padding: 2rem; }
+    h3:nth-of-type(2) ~ ul dt { text-align: left; border-right: none; border-left: 5px solid #444; }
+}
+
+/* =========================================================
+   ⚛️ CHEMISTRY LAB IMMERSIVE EXPERIENCE — TITANIUM MODULE
+   Scope: #new-element ONLY
+   Author energy: unhinged but correct
+   ========================================================= */
+
+/* ---------- ROOT VARIABLES ---------- */
+#new-element {
+    --bg-deep: #05070c;
+    --bg-glass: rgba(20, 30, 45, 0.55);
+    --neon-cyan: #5dfdff;
+    --neon-purple: #a855f7;
+    --neon-blue: #3b82f6;
+    --neon-pink: #f472b6;
+    --neon-green: #22ff99;
+    --metal-silver: #bfc7d5;
+    --danger-red: #ff4d4d;
+    --lab-grid: rgba(255,255,255,0.04);
+    --glow-soft: 0 0 15px;
+    --glow-hard: 0 0 35px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ---------- BACKGROUND: ANIMATED LAB GRID ---------- */
+#new-element::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(var(--lab-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--lab-grid) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, rgba(93,253,255,0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(168,85,247,0.08), transparent 45%);
+    background-size: 40px 40px, 40px 40px, cover, cover;
+    animation: gridDrift 40s linear infinite;
+    z-index: -2;
+}
+
+@keyframes gridDrift {
+    from { background-position: 0 0, 0 0, center, center; }
+    to   { background-position: 400px 400px, 400px 400px, center, center; }
+}
+
+/* ---------- SECTION CONTAINER ---------- */
+#new-element {
+    padding: 6rem 8vw;
+    color: #e5ecf4;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- GLASS LAB CARD ---------- */
+#new-element .element-description {
+    background: linear-gradient(
+        135deg,
+        rgba(20,30,45,0.9),
+        rgba(10,15,25,0.85)
+    );
+    backdrop-filter: blur(18px) saturate(140%);
+    border-radius: 28px;
+    padding: 4rem;
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 40px 120px rgba(0,0,0,0.7);
+    position: relative;
+    animation: labFloat 10s ease-in-out infinite;
+}
+
+@keyframes labFloat {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-6px); }
+}
+
+/* ---------- HEADINGS: GLOW + SCAN ---------- */
+#new-element h1 {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    text-align: center;
+    background: linear-gradient(
+        90deg,
+        var(--neon-cyan),
+        var(--neon-purple),
+        var(--neon-blue)
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: titleFlow 6s linear infinite;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+@keyframes titleFlow {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+#new-element h2,
+#new-element h3 {
+    position: relative;
+    margin-top: 3rem;
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-soft) var(--neon-cyan);
+}
+
+#new-element h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-cyan), transparent);
+    transition: width 0.6s ease;
+}
+
+#new-element h2:hover::after {
+    width: 100%;
+}
+
+/* ---------- LISTS: ELEMENT DATA CARDS ---------- */
+#new-element ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    padding: 0;
+    margin: 2rem 0;
+    list-style: none;
+}
+
+#new-element li {
+    background: linear-gradient(
+        145deg,
+        rgba(30,40,60,0.9),
+        rgba(15,20,35,0.9)
+    );
+    border-radius: 18px;
+    padding: 1.2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+#new-element li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(93,253,255,0.15),
+        transparent
+    );
+    transform: translateX(-100%);
+}
+
+#new-element li:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: var(--glow-hard) rgba(93,253,255,0.35);
+}
+
+#new-element li:hover::before {
+    animation: scan 1.2s ease;
+}
+
+@keyframes scan {
+    to { transform: translateX(100%); }
+}
+
+/* ---------- IMAGES: REACTIVE LAB OBJECTS ---------- */
+#new-element img {
+    width: 100%;
+    max-width: 520px;
+    display: block;
+    margin: 3rem auto;
+    border-radius: 22px;
+    transition: all 0.6s ease;
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 30px 80px rgba(0,0,0,0.7);
+}
+
+#new-element img:hover {
+    transform: scale(1.06) rotate(-0.5deg);
+    box-shadow:
+        0 0 40px rgba(93,253,255,0.45),
+        0 0 90px rgba(168,85,247,0.35);
+    filter: saturate(1.3) contrast(1.1);
+}
+
+/* ---------- PARAGRAPHS: SCIENTIFIC FLOW ---------- */
+#new-element p {
+    line-height: 1.9;
+    font-size: 1.05rem;
+    opacity: 0.95;
+    margin: 1.4rem 0;
+    position: relative;
+}
+
+#new-element p::selection {
+    background: var(--neon-cyan);
+    color: #000;
+}
+
+/* ---------- TEST SECTIONS: EXPERIMENT PANELS ---------- */
+#new-element h2 + p {
+    background: radial-gradient(
+        circle at top left,
+        rgba(93,253,255,0.08),
+        transparent 60%
+    );
+    padding: 1.8rem;
+    border-left: 4px solid var(--neon-cyan);
+    border-radius: 0 16px 16px 0;
+    transition: all 0.4s ease;
+}
+
+#new-element h2 + p:hover {
+    background-color: rgba(20,30,45,0.8);
+    box-shadow: var(--glow-soft) var(--neon-cyan);
+}
+
+/* ---------- FUN MICRO-INTERACTIONS ---------- */
+#new-element b {
+    color: var(--neon-green);
+    text-shadow: var(--glow-soft) var(--neon-green);
+    cursor: help;
+}
+
+/* ---------- RESPONSIVE CHAOS CONTROL ---------- */
+@media (max-width: 768px) {
+    #new-element {
+        padding: 3rem 5vw;
+    }
+
+    #new-element .element-description {
+        padding: 2.5rem;
+    }
+
+    #new-element ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   DOLCETERRA: METHANE CONTAINMENT UNIT (SCOPED CSS)
+   Target: Only the #newfound-compound section
+   ========================================================================== */
+
+/* 1. IMPORT TECH FONT (Only applies inside the section) */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@300;600&display=swap');
+
+/* 2. MAIN CONTAINER - THE "CONTAINMENT FIELD" */
+#newfound-compound {
+    /* Variables Scope */
+    --methane-green: #39ff14;
+    --methane-glow: rgba(57, 255, 20, 0.5);
+    --bio-blue: #00f3ff;
+    --dark-metal: #111;
+    
+    /* Box Styling */
+    position: relative;
+    max-width: 1200px;
+    margin: 50px auto;
+    background: rgba(10, 15, 10, 0.9);
+    border: 2px solid var(--methane-green);
+    box-shadow: 0 0 50px rgba(57, 255, 20, 0.1), inset 0 0 100px rgba(0,0,0,0.8);
+    border-radius: 15px;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden; /* Contains the animations */
+    color: #e0fff0;
+}
+
+/* Background Grid Animation */
+#newfound-compound::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 200%; height: 200%;
+    background-image: 
+        linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: bio-grid-move 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.newfound-compound-explanation {
+    padding: 60px;
+    position: relative;
+    z-index: 2; /* Sits above the grid */
+}
+
+/* 3. HEADERS - GLITCH & WARNING STYLE */
+#newfound-compound h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: 5rem;
+    text-transform: uppercase;
+    color: var(--methane-green);
+    text-align: center;
+    margin: 0 0 40px 0;
+    text-shadow: 0 0 20px var(--methane-glow);
+    border-bottom: 2px solid var(--methane-green);
+    line-height: 0.9;
+    letter-spacing: 5px;
+    animation: text-pulse 3s infinite alternate;
+}
+
+#newfound-compound h3 {
+    font-size: 2.2rem;
+    color: var(--bio-blue);
+    margin-top: 60px;
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+    padding: 10px 20px;
+    border-left: 5px solid var(--bio-blue);
+    display: inline-block;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+/* 4. TEXT DATA LOGS */
+#newfound-compound p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    background: #050a05;
+    border: 1px solid #333;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 5px;
+    border-left: 3px solid #555;
+    transition: 0.3s ease;
+}
+
+#newfound-compound p:hover {
+    border-left-color: var(--methane-green);
+    box-shadow: -10px 0 20px rgba(57, 255, 20, 0.1);
+    color: #fff;
+    transform: translateX(10px);
+}
+
+/* 5. THE BIOGAS CYCLE - ADVANCED CARDS */
+/* Transforming the UL into a flow chart */
+#newfound-compound ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 0;
+    margin-top: 30px;
+}
+
+#newfound-compound li {
+    list-style: none;
+    background: linear-gradient(135deg, #111, #0a150a);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    padding: 25px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: default;
+}
+
+#newfound-compound li::before {
+    content: '>>';
+    color: var(--methane-green);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+#newfound-compound li:hover {
+    transform: scale(1.05) translateY(-5px);
+    background: var(--methane-green);
+    color: #000;
+    box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* 6. IMAGES - HOLOGRAPHIC SCANNER */
+#newfound-compound img {
+    width: 100%;
+    max-width: 600px;
+    border: 3px double var(--bio-blue);
+    padding: 5px;
+    background: rgba(0, 243, 255, 0.1);
+    display: block;
+    margin: 30px auto;
+    filter: sepia(1) hue-rotate(90deg) saturate(3) contrast(1.2); /* Makes it look green/tech */
+    transition: 0.5s;
+}
+
+#newfound-compound img:hover {
+    filter: none; /* Show real colors on hover */
+    box-shadow: 0 0 50px var(--bio-blue);
+    transform: scale(1.02);
+}
+
+/* The Containers for images */
+.biogas-cycle-diagram, .structure-methane, .structure-2 {
+    position: relative;
+    text-align: center;
+    margin: 50px 0;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    padding: 20px;
+}
+
+/* Animated Scanner Line over images */
+.biogas-cycle-diagram::after, 
+.structure-methane::after, 
+.structure-2::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--methane-green);
+    box-shadow: 0 0 15px var(--methane-green);
+    animation: bio-scan 3s infinite ease-in-out;
+    pointer-events: none;
+}
+
+/* 7. ANIMATIONS */
+@keyframes bio-grid-move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-40px, -40px); }
+}
+
+@keyframes text-pulse {
+    0% { opacity: 0.8; text-shadow: 0 0 10px var(--methane-green); }
+    100% { opacity: 1; text-shadow: 0 0 30px var(--methane-green), 0 0 10px #fff; }
+}
+
+@keyframes bio-scan {
+    0% { top: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* 8. RESPONSIVE FIX */
+@media (max-width: 768px) {
+    #newfound-compound { margin: 10px; border-width: 1px; }
+    #newfound-compound h1 { font-size: 3rem; }
+}
+
+/* =========================================
+   1. IMPORTS & SYSTEM VARIABLES (CRISIS MODE)
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+    /* Crisis Palette */
+    --bg-deep: #050000;
+    --alert-red: #ff2a2a;
+    --alert-dim: #5c0000;
+    --warning-orange: #ffae00;
+    --cold-blue: #aeeeee; /* For the freezing aspect */
+    --text-main: #f0f0f0;
+    --glass-panel: rgba(20, 0, 0, 0.75);
+    
+    /* Animation Speeds */
+    --glitch-speed: 2s;
+}
+
+/* =========================================
+   2. GLOBAL SETTINGS & BACKGROUND
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-deep);
+    /* Background: A red emergency gradient + a subtle grid pattern */
+    background-image: 
+        linear-gradient(rgba(255, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, #1a0505 0%, #000000 100%);
+    background-size: 50px 50px, 50px 50px, 100% 100%;
+    background-attachment: fixed;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* CRT Scanline Overlay for "Damaged Screen" effect */
+body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   4. LAYOUT & SECTIONS
+   ========================================= */
+#new-crisis {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* The Glass Panels */
+.crisis-explanation, .crisis-solutions, section > div:last-of-type {
+    background: var(--glass-panel);
+    border: 1px solid rgba(255, 42, 42, 0.3);
+    padding: 2.5rem;
+    border-radius: 4px; /* Sharper corners for military/emergency look */
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+/* Add "Caution" stripes to the top of panels */
+.crisis-explanation::before, .crisis-solutions::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--alert-red),
+        var(--alert-red) 10px,
+        #000 10px,
+        #000 20px
+    );
+}
+
+/* =========================================
+   5. TYPOGRAPHY & GLITCH EFFECTS
+   ========================================= */
+h1, h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+/* Major Alert Header */
+.crisis-explanation h2:first-child {
+    font-size: 2.5rem;
+    color: var(--alert-red);
+    text-align: center;
+    border: 2px solid var(--alert-red);
+    padding: 1rem;
+    animation: flash-border 2s infinite;
+    text-shadow: 0 0 10px var(--alert-red);
+}
+
+/* Sub-headers */
+.crisis-solutions h2, #new-crisis > h2, #new-crisis > h1 {
+    color: var(--warning-orange);
+    border-left: 5px solid var(--warning-orange);
+    padding-left: 15px;
+    background: linear-gradient(90deg, rgba(255, 174, 0, 0.1), transparent);
+}
+
+p {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 15px;
+    border-left: 1px solid rgba(255,255,255,0.1);
+    padding-left: 15px;
+}
+
+/* Highlight specific danger words in paragraphs */
+p:contains("hypothermia"), p:contains("CO2 poisoning"), p:contains("-20 C") {
+    /* Note: CSS :contains isn't standard, so we use a general approach below */
+} 
+/* We can't target text content with CSS, but we can style the paragraph that creates fear */
+.crisis-explanation p {
+    color: #ffcccc; /* Slight red tint to text */
+}
+
+//* =========================================
+6. INTERACTIVE TACTICAL CARDS (The Options)
+   ========================================= */
+
+/* The Container for Option A, B, C */
+/* This targets the <ul> that contains the option divs */
+section > ul:has(.option) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Auto-grid */
+    gap: 30px;
+    padding: 20px 0;
+    list-style: none;
+}
+
+/* THE CARD WRAPPER (The <div> you added) */
+.option {
+    background: rgba(10, 5, 5, 0.85);
+    border: 1px solid var(--alert-dim);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.4s ease;
+    /* Sci-fi corner cuts */
+    clip-path: polygon(
+        20px 0, 100% 0, 
+        100% calc(100% - 20px), calc(100% - 20px) 100%, 
+        0 100%, 0 20px
+    );
+}
+
+/* Hover Effect for the whole card */
+.option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 42, 42, 0.2);
+    border-color: var(--alert-red);
+    background: rgba(20, 0, 0, 0.95);
+}
+
+/* OPTION TITLE (dt) */
+.option dt {
+    background: var(--alert-dim);
+    color: var(--alert-red);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--alert-red);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* HIGHLIGHT OPTION C (The Chosen One) */
+.option.C {
+    border-color: #00ffaa;
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.1);
+}
+.option.C dt {
+    background: rgba(0, 255, 170, 0.1);
+    color: #00ffaa;
+    border-bottom-color: #00ffaa;
+}
+.option.C dt::after {
+    content: " [ SELECTED ]";
+    font-size: 0.7em;
+    opacity: 0.8;
+}
+
+/* DESCRIPTION (dd) */
+.option dd {
+    padding: 20px;
+    color: #ccc;
+    font-size: 1rem;
+    flex-grow: 1; /* Pushes Pros/Cons to bottom */
+    border: none; /* Reset generic dd styles */
+    background: transparent;
+    margin: 0;
+}
+
+/* PROS (The first <p> inside the option div) */
+.option p:nth-of-type(1) {
+    background: rgba(0, 255, 170, 0.05);
+    border-left: 3px solid #00ffaa;
+    margin: 0 15px 10px 15px; /* Spacing inside card */
+    padding: 10px;
+    color: #ccffee;
+    font-size: 0.9rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* CONS (The second <p> inside the option div) */
+.option p:nth-of-type(2) {
+    background: rgba(255, 42, 42, 0.05);
+    border-left: 3px solid var(--alert-red);
+    margin: 0 15px 15px 15px;
+    padding: 10px;
+    color: #ffcccc;
+    font-size: 0.9rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* =========================================
+   FIX FOR THE TOP LIST (Requirements)
+   ========================================= */
+/* Since the top list doesn't have divs, we style it simply */
+.crisis-solutions dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 15px;
+    align-items: start;
+}
+
+/* Targets dt/dd that are NOT inside .option divs */
+.crisis-solutions dt:not(.option dt) {
+    background: transparent;
+    color: var(--warning-orange);
+    border-left: none;
+    padding: 0;
+    margin: 0;
+    text-align: right;
+    width: auto;
+    min-width: unset;
+    font-size: 1.1rem;
+}
+
+.crisis-solutions dd:not(.option dd) {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: var(--text-main);
+}
+/* =========================================
+   7. THE FINAL SOLUTION (The "Core Huddle")
+   ========================================= */
+/* The last few headers indicate the solution. Let's make them look "Safe" */
+h1:nth-of-type(1), h1:nth-of-type(2) {
+    color: #00ffaa; /* Success Green */
+    text-align: center;
+    border-bottom: 1px solid #00ffaa;
+    padding-bottom: 10px;
+    text-shadow: 0 0 15px #00ffaa;
+}
+
+/* The paragraph explaining the Core Huddle */
+h1 ~ p {
+    background: rgba(0, 255, 170, 0.05);
+    border-left: 3px solid #00ffaa;
+    padding: 20px;
+    color: #e0fff4;
+}
+
+/* =========================================
+   8. ANIMATIONS
+   ========================================= */
+@keyframes flash-border {
+    0% { border-color: var(--alert-red); box-shadow: 0 0 10px var(--alert-red); }
+    50% { border-color: transparent; box-shadow: none; }
+    100% { border-color: var(--alert-red); box-shadow: 0 0 10px var(--alert-red); }
+}
+
+@keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+/* A "Warning" Badge we can inject via CSS using ::after on the first header */
+.crisis-explanation h2:first-child::after {
+    content: "CRITICAL FAILURE DETECTED";
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    background: var(--alert-red);
+    width: fit-content;
+    margin: 10px auto;
+    padding: 2px 10px;
+    animation: none;
+}
+
+/* =========================================
+   9. RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+    .crisis-explanation h2:first-child {
+        font-size: 1.5rem;
+    }
+    .nav-bar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    dt {
+        font-size: 1.1rem;
+    }
+}
+
+/* =========================================
+   DOLCETERRA PREMIER CAREER PORTAL (Scoped)
+   ========================================= */
+
+#career-page {
+    background: radial-gradient(circle at top right, #0a192f, #020617);
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+#career-page main {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* 1. BACKGROUND DECORATION */
+.bg-glow {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    opacity: 0.1;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* 2. THE MAIN CONTAINER */
+.career-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* 3. HERO HEADER */
+.hero-header {
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 30px;
+}
+
+.hero-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, #64ffda);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(100, 255, 218, 0.1);
+    color: #64ffda;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 1px solid rgba(100, 255, 218, 0.3);
+}
+
+/* 4. CONTENT GRID */
+.portal-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+}
+
+/* 5. SIDEBAR CARDS */
+.sidebar-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.engineer-portrait {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.salary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.salary-item:last-child { border: none; }
+
+.salary-level { color: #8892b0; font-size: 0.85rem; }
+.salary-value { color: #fff; font-weight: 600; font-size: 1rem; }
+
+/* 6. TAB INTERFACE */
+.nav-pills {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 8px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.pill {
+    background: transparent;
+    border: none;
+    color: #8892b0;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pill:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.pill.active { background: #64ffda; color: #020617; }
+
+/* 7. CONTENT DISPLAY */
+.display-area {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 40px;
+    min-height: 500px;
+}
+
+.tab-content { display: none; animation: contentSlide 0.5s forwards; }
+.tab-content.active { display: block; }
+
+@keyframes contentSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-body h2 { color: #fff; margin-bottom: 20px; font-size: 1.5rem; }
+.content-body h3 { color: #64ffda; margin: 30px 0 15px 0; font-size: 1.2rem; }
+
+.requirement-block {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+}
+
+.bullet-list {
+    list-style: none;
+    padding: 0;
+}
+
+.bullet-list li {
+    padding-left: 25px;
+    position: relative;
+    margin-bottom: 12px;
+    color: #a8b2d1;
+}
+
+.bullet-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #64ffda;
+}
+
+/* 8. APPLY BUTTON */
+.apply-button {
+    background: linear-gradient(135deg, #64ffda, #48bb78);
+    color: #020617;
+    padding: 18px 45px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(100, 255, 218, 0.2);
+}
+
+.apply-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(100, 255, 218, 0.3);
+}
+
+@media (max-width: 1000px) {
+    .portal-grid { grid-template-columns: 1fr; }
+    .hero-header h1 { font-size: 2.5rem; }
+}
+
+.animated-btn {
+            position: relative;
+            left: 400px;
+            top: 30px;
+            height: 50px;
+            width: 500px;
+            background: #a2cfab;
+            color: rgb(0, 0, 0);
+            padding: 15px 30px;
+            border: none;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+            box-shadow: 0 5px 0 #435e43;
+        }
+
+        .animated-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 0 #435e43;
+        }
+
+        /* Click effect */
+        .animated-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #435e43;
+
+        }
